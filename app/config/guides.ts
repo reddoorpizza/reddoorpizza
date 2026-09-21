@@ -1,4 +1,10 @@
-export type GuideSlug = "family-friendly-pizza-ballarat" | "work-christmas-party-venues-buninyong" | "gluten-free-pizza-ballarat";
+export type GuideSlug =
+  | "family-friendly-pizza-ballarat"
+  | "work-christmas-party-venues-buninyong"
+  | "gluten-free-pizza-ballarat"
+  | "vegan-and-vegetarian-pizza-ballarat"
+  | "wood-fired-pasta-and-comfort-food-ballarat"
+  | "take-home-wood-fired-pizza-ballarat";
 
 export interface GuideData {
   title: string;
@@ -91,6 +97,87 @@ export const guidesData: Record<GuideSlug, GuideData> = {
       { question: "Are your gluten-free bases cooked in the same oven?", answer: "Yes. Our kitchen handles standard flour daily, so we advise guests with severe coeliac disease to make an informed choice." },
       { question: "What other gluten-free options do you have?", answer: "GF pizza bases, GF Spaghetti Bolognese, and naturally gluten-free sides and salads." },
       { question: "Is there an extra charge for gluten-free bases?", answer: "Yes, a small surcharge applies to GF pizza bases and GF pasta." }
+    ]
+  },
+  "vegan-and-vegetarian-pizza-ballarat": {
+    title: "Vegetarian & Vegan Pizza Options Near Ballarat | Red Door Pizza",
+    description: "Explore vegetarian and vegan-friendly wood-fired pizza options near Ballarat, with local produce, Meredith goat cheese, and dairy-free adjustments in Buninyong.",
+    heading: "Vegetarian & Vegan Wood-Fired Pizza Near Ballarat",
+    subheading: "Plant-based comfort food featuring Meredith goat cheese, fresh local produce, and vegan-friendly pizza bases.",
+    sections: [
+      {
+        title: "Vegetarian Wood-Fired Favorites",
+        body: "Red Door Pizza offers several vegetarian choices for diners near Ballarat, including Pumpkin & Beet Pizza, Mushroom Pizza, Potato Pizza, and Margherita Pizza. Each is cooked in our traditional wood-fire oven with long-fermentation dough, imported fior di latte, and produce selected for freshness. Meredith goat cheese, roasted pumpkin, beetroot, mushrooms, rocket, spinach, and herbs bring distinct flavors without relying on heavy meat toppings. Our kitchen also offers vegetarian starters and salads, making it easy to build a shared meal for a family or group."
+      },
+      {
+        title: "Vegan-Friendly Adjustments",
+        body: "For vegan diners, ask our team about dairy-free adjustments when ordering. Cheese can be omitted from suitable pizzas, and toppings can be discussed so the final combination works for your dietary preference. Pizza bases and vegetable toppings provide a flexible starting point, while our staff can explain which sauces, garnishes, and sides are suitable. Because standard flour and dairy are handled in the kitchen, guests with severe allergies should discuss their needs before ordering."
+      },
+      {
+        title: "Fresh Local Ingredients",
+        body: "Fresh produce from Peaches Fruit Market supports our vegetarian menu, while Meredith goat cheese adds a local regional note to several dishes. The result is plant-forward comfort food with a clear connection to the Ballarat region. Visit for dine-in in our Buninyong lounge or courtyard, or review the full menu before ordering takeaway."
+      }
+    ],
+    ctaText: "View Vegetarian Menu",
+    ctaLink: "/menu",
+    faqs: [
+      { question: "Can vegetarian pizzas be adjusted to be dairy-free?", answer: "Ask our team about omitting cheese and selecting suitable toppings. Dairy and standard flour are handled in the kitchen, so guests with severe allergies should discuss requirements before ordering." },
+      { question: "Do you have vegetarian starter pizzas?", answer: "Yes. Garlic Starter Pizza, Sweet Chili Starter Pizza, and Truffle Oil Starter Pizza are vegetarian-friendly options, subject to current preparation and ingredient availability." },
+      { question: "Where do your vegetarian ingredients come from?", answer: "We source fresh produce from Peaches Fruit Market and use Meredith goat cheese in selected vegetarian dishes." }
+    ]
+  },
+  "wood-fired-pasta-and-comfort-food-ballarat": {
+    title: "Wood-Fired Pasta, Lasagna & Lamb Ragu Near Ballarat",
+    description: "Discover house-made lasagna, 10-hour lamb ragu, and gluten-free spaghetti bolognese near Ballarat at Red Door Pizza in Buninyong.",
+    heading: "Authentic Wood-Fired Pasta & Italian Comfort Food Near Ballarat",
+    subheading: "Slow-cooked 10-hour lamb ragu, house-made lasagna, and gluten-free spaghetti bolognese in Buninyong.",
+    sections: [
+      {
+        title: "House-Made Pasta in Buninyong",
+        body: "Red Door Pizza is known for wood-fired pizza, but our pasta menu gives Ballarat diners another reason to make the short trip to Buninyong. House-made Beef & Pork Lasagna is layered with rich filling and bechamel before being baked in our wood-fire oven. Lamb Ragu is slow-cooked for 10 hours with tomato, red wine, and rosemary, then served with fresh pappardelle for a deep, comforting regional meal."
+      },
+      {
+        title: "Local Meat and Gluten-Free Options",
+        body: "Our slow-cooked meats are sourced from the Buninyong Butcher, connecting the menu to local suppliers and the surrounding community. Gluten-free diners can choose Beef & Pork Spaghetti Bolognese with premium gluten-free pasta, and the Lamb Ragu may be adaptable with gluten-free pasta on request. Our kitchen handles standard flour daily, so guests with severe coeliac disease should discuss cross-contact requirements with the team."
+      },
+      {
+        title: "Comfort Food for the Whole Family",
+        body: "The pasta menu works for family dinners, casual date nights, and takeaway meals. Kids can choose from the dedicated Kids & Teens menu, while adults can pair pasta with starters, salads, wood-fired pizza, or locally made gelato. Dine in the lounge or courtyard, or ask about suitable takeaway packaging when placing an order through Wowapps."
+      }
+    ],
+    ctaText: "Explore Pasta Menu",
+    ctaLink: "/menu",
+    faqs: [
+      { question: "What gluten-free pasta options do you offer?", answer: "Gluten Free Spaghetti Bolognese is available, and Lamb Ragu may be served with gluten-free pasta on request. Please discuss severe coeliac requirements with the team." },
+      { question: "Can pasta be packaged for takeaway?", answer: "Yes. Order through Wowapps or contact the restaurant to confirm current takeaway packaging and pickup timing for pasta dishes." },
+      { question: "Do you offer pasta portions for children?", answer: "Our Kids & Teens menu includes smaller pizzas and Chicken Nuggets & Chips. Ask the team about suitable pasta portions when booking or ordering." }
+    ]
+  },
+  "take-home-wood-fired-pizza-ballarat": {
+    title: "Take-Home Vacuum-Sealed Wood-Fired Pizza | Ballarat Region",
+    description: "Find Red Door Pizza's pre-cooked, vacuum-sealed wood-fired bases at local stockists across the Ballarat region.",
+    heading: "Bake-At-Home Wood-Fired Pizza Across the Ballarat Region",
+    subheading: "Enjoy our signature pre-cooked wood-fired bases stocked at local IGAs in Beaufort, Creswick, Elaine, and Buninyong.",
+    sections: [
+      {
+        title: "Pre-Cooked for Bake-at-Home Convenience",
+        body: "Red Door Pizza's take-home bases are pre-cooked in our traditional 400°C wood-fire oven, then vacuum-sealed to help preserve freshness until you are ready to bake. They make it simple to bring a wood-fired pizza experience into a home kitchen, whether you are planning a family dinner, a weekend gathering, or a regional road-trip meal. Follow the packaging instructions for reheating and check the product before use."
+      },
+      {
+        title: "Available Flavors",
+        body: "The current range includes Garlic Starter, Margherita, Pumpkin, Hot Salami, Meatlovers, and Lamb. The flavors cover classic, vegetarian, and meat-focused preferences, with the same Red Door ingredients and regional identity found in our Buninyong restaurant. Availability can vary by store, so check with the stockist before traveling."
+      },
+      {
+        title: "Where to Find the Range",
+        body: "Local stockists include Buninyong FoodWorks, Beaufort IGA, Creswick IGA, and Elaine Farmgate. These locations give Ballarat-region customers several convenient ways to buy Red Door Pizza without dining in. Businesses interested in carrying the vacuum-sealed range can contact us to discuss wholesale stockist enquiries."
+      }
+    ],
+    ctaText: "Find Your Nearest Stockist",
+    ctaLink: "/stockists",
+    faqs: [
+      { question: "How do I reheat the vacuum-sealed pizza bases?", answer: "Follow the reheating instructions on the product packaging, including the recommended oven temperature and timing, and ensure the pizza is heated through before serving." },
+      { question: "Can I store the take-home pizzas in the freezer?", answer: "Check the packaging for the current storage guidance and use-by information. Contact the stockist or Red Door Pizza if you need clarification before freezing or reheating." },
+      { question: "How can my business become a stockist?", answer: "Contact Red Door Pizza through the contact page to enquire about wholesale supply and carrying the vacuum-sealed wood-fired range." }
     ]
   }
 };

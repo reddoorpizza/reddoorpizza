@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { citySlugs } from '@/app/config/locations';
+import { guideSlugs } from '@/app/config/guides';
 
 export async function POST() {
   const host = "www.reddoorpizza.com.au";
@@ -16,8 +17,9 @@ export async function POST() {
 
   // Map the programmatic location routes
   const dynamicUrls = citySlugs.map(slug => `https://${host}/locations/${slug}`);
+  const guideUrls = guideSlugs.map(slug => `https://${host}/guides/${slug}`);
 
-  const urlList = [...staticUrls, ...dynamicUrls];
+  const urlList = [...staticUrls, ...dynamicUrls, ...guideUrls];
 
   const payload = {
     host,

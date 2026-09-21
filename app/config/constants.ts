@@ -1,5 +1,7 @@
 export const WOWAPPS_ORDER_URL =
   "https://orders.wowapps.com/order/reddoorpizzeria";
+export const WOWAPPS_BOOKING_URL =
+  "https://bookings.wowapps.com/make-booking/reddoorpizzeria?src=web";
 
 export const PHONE_NUMBER_DISPLAY = "(03) 5341 8235";
 export const PHONE_NUMBER_TEL = "tel:0353418235";

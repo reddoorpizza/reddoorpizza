@@ -52,6 +52,7 @@ interface MenuItem {
   name: string;
   description?: string;
   price: string;
+  anchorId?: string;
   isVegetarian?: boolean;
   isGlutenFree?: boolean;
 }
@@ -110,9 +111,11 @@ const menuData: CategoryData[] = [
         description: "Tomato sauce, mozzarella, smoked ham, tomato relish",
       },
       {
-        name: "Ham & Pineapple Pizza",
+        name: "Ham and Pineapple Pizza",
         price: "$26",
-        description: "Tomato sauce, mozzarella, smoked ham, pineapple",
+        anchorId: "ham-and-pineapple-pizza-ballarat",
+        description:
+          "Handcrafted Ham and Pineapple Pizza featuring traditional wood-fired crust, San Marzano tomato sauce, imported fior di latte mozzarella, smoked ham, and fresh sweet pineapple.",
       },
       {
         name: "BBQ Chicken Pizza",
@@ -399,9 +402,9 @@ function slugify(name: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-function extractPrice(priceStr: string): string {
-  const match = priceStr.match(/[\d.]+/);
-  return match ? match[0] : "0";
+function extractPrice(priceStr: string): string[] {
+  const matches = priceStr.match(/[\d]+(?:\.\d+)?/g);
+  return matches && matches.length > 0 ? matches : ["0"];
 }
 
 const menuJsonLd = {
@@ -414,11 +417,15 @@ const menuJsonLd = {
       const schemaItem: Record<string, unknown> = {
         "@type": "MenuItem",
         name: item.name,
-        offers: {
-          "@type": "Offer",
-          price: extractPrice(item.price),
-          priceCurrency: "AUD",
-        },
+        offers: (() => {
+          const prices = extractPrice(item.price);
+          const offers = prices.map((price) => ({
+            "@type": "Offer",
+            price,
+            priceCurrency: "AUD",
+          }));
+          return offers.length === 1 ? offers[0] : offers;
+        })(),
       };
       const diets: string[] = [];
       if (item.isVegetarian) {
@@ -482,6 +489,34 @@ export default function MenuPage() {
           </div>
         </nav>
 
+        <nav
+          aria-label="Popular menu items"
+          className="bg-white border-b border-brand-terracotta/10"
+        >
+          <div className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {[
+              { label: "Margherita Pizza", id: "margherita-pizza" },
+              {
+                label: "Ham and Pineapple Pizza",
+                id: "ham-and-pineapple-pizza-ballarat",
+              },
+              { label: "Meat Lovers Pizza", id: "meat-lovers-pizza" },
+              {
+                label: "Gluten-Free Spaghetti Bolognese",
+                id: "gluten-free-spaghetti-bolognese",
+              },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="text-xs font-semibold uppercase tracking-wider text-brand-terracotta hover:text-brand-terracotta-dark transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
         {/* Menu Categories */}
         <section className="bg-brand-offwhite py-14 md:py-20 px-6">
           <div className="max-w-7xl mx-auto space-y-16">
@@ -516,7 +551,7 @@ export default function MenuPage() {
                   {cat.items.map((item) => (
                     <article
                       key={item.name}
-                      id={slugify(item.name)}
+                      id={item.anchorId ?? slugify(item.name)}
                       className="bg-white border border-brand-terracotta/15 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
                     >
                       <div className="flex justify-between items-start gap-4">

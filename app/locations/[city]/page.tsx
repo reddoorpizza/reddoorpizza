@@ -141,13 +141,31 @@ export default async function LocationPage({ params }: Props) {
     ],
   };
 
+  const locationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "https://www.reddoorpizza.com.au/#restaurant",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.6",
+      reviewCount: "276",
+      bestRating: "5",
+      worstRating: "1",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Google Business Profile",
+      url: "https://maps.google.com/?cid=3536219356395913488",
+    },
+  };
+
   return (
     <>
       {/* Page-specific schemas — Restaurant entity is in layout.tsx */}
       <BreadcrumbSchema
         items={[
           { name: "Home", url: "/" },
-          { name: "Locations", url: "/locations/buninyong" },
+          { name: "Locations", url: "/locations" },
           { name: data.name, url: `/locations/${normalizedCity}` },
         ]}
       />
@@ -158,6 +176,10 @@ export default async function LocationPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(menuJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationJsonLd) }}
       />
       <Header />
       <main>

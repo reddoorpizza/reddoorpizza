@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, MapPin, Clock } from "lucide-react";
 import { WOWAPPS_ORDER_URL, PHONE_NUMBER_DISPLAY, PHONE_NUMBER_TEL, OPENING_HOURS } from "@/app/config/constants";
+import { citySlugs, locationData } from "@/app/config/locations";
 import { trackOrderOnlineClick, trackPhoneClick } from "@/app/lib/analytics";
 
 const quickLinks = [
@@ -77,21 +78,16 @@ export default function Footer() {
             Locations
           </h4>
           <ul className="space-y-2">
-            <li>
-              <Link href="/locations/buninyong" className="text-sm text-gray-400 hover:text-[#eccb57] transition-colors">
-                Buninyong
-              </Link>
-            </li>
-            <li>
-              <Link href="/locations/ballarat" className="text-sm text-gray-400 hover:text-[#eccb57] transition-colors">
-                Ballarat
-              </Link>
-            </li>
-            <li>
-              <Link href="/locations/meredith" className="text-sm text-gray-400 hover:text-[#eccb57] transition-colors">
-                Meredith
-              </Link>
-            </li>
+            {citySlugs.map((citySlug) => (
+              <li key={citySlug}>
+                <Link
+                  href={`/locations/${citySlug}`}
+                  className="text-sm text-gray-400 hover:text-[#eccb57] transition-colors"
+                >
+                  {locationData[citySlug].name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

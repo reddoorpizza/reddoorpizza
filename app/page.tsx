@@ -3,7 +3,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import USPSection from "./components/USPSection";
 import MenuSection from "./components/MenuSection";
-import TestimonialsSection from "./components/TestimonialsSection";
+import TestimonialsSection, { testimonials } from "./components/TestimonialsSection";
 import FunctionsSection from "./components/FunctionsSection";
 import FAQSection from "./components/FAQSection";
 import GallerySection from "./components/GallerySection";
@@ -49,9 +49,48 @@ export const metadata: Metadata = {
   },
 };
 
+const socialProofJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://www.reddoorpizza.com.au/#restaurant",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.6",
+    reviewCount: "276",
+    bestRating: "5",
+    worstRating: "1",
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Google Business Profile",
+    url: "https://maps.google.com/?cid=3536219356395913488",
+  },
+  review: testimonials.map((testimonial) => ({
+    "@type": "Review",
+    author: {
+      "@type": "Person",
+      name: testimonial.name,
+    },
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: "5",
+      bestRating: "5",
+    },
+    reviewBody: testimonial.text,
+    publisher: {
+      "@type": "Organization",
+      name: "Google Business Profile",
+    },
+  })),
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(socialProofJsonLd) }}
+      />
       {/* Hero Block - announcement + header float over this */}
       <div className="relative w-full m-0 p-0 border-none outline-none">
         <AnnouncementBar />

@@ -1,6 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { ADDRESS, OPENING_HOURS_SHORT } from "@/app/config/constants";
+import { trackBookTableClick } from "@/app/lib/analytics";
+import {
+  ADDRESS,
+  OPENING_HOURS_SHORT,
+  WOWAPPS_BOOKING_URL,
+} from "@/app/config/constants";
 
 export default function OutdoorDiningSection() {
   return (
@@ -32,9 +38,15 @@ export default function OutdoorDiningSection() {
             </div>
 
             <div className="pt-4 flex flex-wrap gap-4">
-              <Link className="bg-[#ac511a] hover:bg-[#8e4215] text-white px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all shadow-md hover:shadow-lg" href="/contact">
+              <a
+                className="bg-[#ac511a] hover:bg-[#8e4215] text-white px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all shadow-md hover:shadow-lg"
+                href={WOWAPPS_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackBookTableClick("courtyard")}
+              >
                 Book a Table
-              </Link>
+              </a>
             </div>
           </div>
 

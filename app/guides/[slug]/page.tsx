@@ -109,19 +109,14 @@ export default async function GuidePage({ params }: Props) {
   };
   const relatedCity = guideLocationMap[normalizedSlug];
 
-  const guideCrossLinks: Partial<Record<GuideSlug, GuideSlug[]>> = {
-    "family-friendly-pizza-ballarat": ["gluten-free-pizza-ballarat", "work-christmas-party-venues-buninyong"],
-    "work-christmas-party-venues-buninyong": ["family-friendly-pizza-ballarat"],
-    "gluten-free-pizza-ballarat": ["family-friendly-pizza-ballarat"],
-  };
-  const relatedGuides = guideCrossLinks[normalizedSlug] ?? [];
+  const relatedGuides = guideSlugs.filter((guideSlug) => guideSlug !== normalizedSlug);
 
   return (
     <>
       <BreadcrumbSchema
         items={[
           { name: "Home", url: "/" },
-          { name: "Guides", url: "/guides/family-friendly-pizza-ballarat" },
+          { name: "Guides", url: "/guides" },
           { name: data.title, url: `/guides/${normalizedSlug}` },
         ]}
       />
@@ -215,7 +210,7 @@ export default async function GuidePage({ params }: Props) {
         {relatedGuides.length > 0 && (
           <section className="max-w-3xl mx-auto px-6 mt-6">
             <h3 className="text-sm font-semibold text-brand-muted uppercase tracking-wider mb-3">
-              You might also find helpful
+              Explore More Guides
             </h3>
             <div className="space-y-3">
               {relatedGuides.map((guideSlug) => (

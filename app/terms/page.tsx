@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     siteName: "Red Door Pizza",
     type: "website",
     locale: "en_AU",
+    images: ["/Banner.jpg"],
   },
 };
 
